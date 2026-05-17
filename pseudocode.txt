@@ -1,0 +1,45 @@
+BEGIN
+
+ASK user for number of years
+
+SET total_months to number of years times 12
+SET total_rainfall to 0
+
+FOR each year from 1 through number of years
+    DISPLAY current year number
+
+    FOR each month from 1 through 12
+        ASK user for rainfall in inches for the current month
+        ADD monthly rainfall to total_rainfall
+    END FOR
+END FOR
+
+CALCULATE average_rainfall as total_rainfall divided by total_months
+
+DISPLAY total_months
+DISPLAY total_rainfall
+DISPLAY average_rainfall
+
+END
+
+
+BEGIN
+
+ASK user for number of books purchased this month
+
+IF books purchased is greater than or equal to 8
+    SET points to 60
+ELSE IF books purchased is greater than or equal to 6
+    SET points to 30
+ELSE IF books purchased is greater than or equal to 4
+    SET points to 15
+ELSE IF books purchased is greater than or equal to 2
+    SET points to 5
+ELSE
+    SET points to 0
+END IF
+
+DISPLAY books purchased
+DISPLAY points awarded
+
+END
