@@ -1,6 +1,13 @@
 BEGIN
 
-ASK user for number of years
+SET years to 0
+
+WHILE years is less than or equal to 0
+    ASK user for number of years
+    IF years is invalid or less than or equal to 0
+        DISPLAY error message
+    END IF
+END WHILE
 
 SET total_months to number of years times 12
 SET total_rainfall to 0
@@ -9,7 +16,15 @@ FOR each year from 1 through number of years
     DISPLAY current year number
 
     FOR each month from 1 through 12
-        ASK user for rainfall in inches for the current month
+        SET rainfall to -1
+
+        WHILE rainfall is less than 0
+            ASK user for rainfall in inches for the current month
+            IF rainfall is invalid or less than 0
+                DISPLAY error message
+            END IF
+        END WHILE
+
         ADD monthly rainfall to total_rainfall
     END FOR
 END FOR
@@ -25,7 +40,14 @@ END
 
 BEGIN
 
-ASK user for number of books purchased this month
+SET books_purchased to -1
+
+WHILE books_purchased is less than 0
+    ASK user for number of books purchased this month
+    IF books_purchased is invalid or less than 0
+        DISPLAY error message
+    END IF
+END WHILE
 
 IF books purchased is greater than or equal to 8
     SET points to 60

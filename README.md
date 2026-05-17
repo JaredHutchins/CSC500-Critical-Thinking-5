@@ -27,6 +27,7 @@ The second program calculates CSU Global Bookstore book club points. It asks the
 <u></u>
 
 - Gets the number of years from the user
+- Checks for invalid or negative user input
 - Uses nested loops to collect rainfall for each month
 - Calculates the total number of months
 - Calculates the total and average rainfall
