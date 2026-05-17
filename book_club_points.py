@@ -1,16 +1,17 @@
 # CSU Global Bookstore Book Club Points
 # This program calculates book club points based on books purchased.
 
-books_purchased = -1
+valid_books = False
 
 # Get a valid number of books purchased.
-while books_purchased < 0:
-    try:
-        books_purchased = int(input("Enter the number of books purchased this month: "))
-        if books_purchased < 0:
-            print("Please enter 0 or a positive whole number.")
-    except ValueError:
-        print("Please enter a whole number.")
+while not valid_books:
+    books_input = input("Enter the number of books purchased this month: ")
+
+    if books_input.isdigit():
+        books_purchased = int(books_input)
+        valid_books = True
+    else:
+        print("Please enter 0 or a positive whole number")
 
 # Award points based on the number of books purchased.
 if books_purchased >= 8:

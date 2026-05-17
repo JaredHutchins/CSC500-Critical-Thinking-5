@@ -1,16 +1,17 @@
 # Rainfall Calculator
 # This program calculates total and average rainfall over a period of years.
 
-years = 0
+valid_years = False
 
 # Get a valid number of years.
-while years <= 0:
-    try:
-        years = int(input("Enter the number of years: "))
-        if years <= 0:
-            print("Please enter a number greater than 0.")
-    except ValueError:
-        print("Please enter a whole number.")
+while not valid_years:
+    years_input = input("Enter the number of years: ")
+
+    if years_input.isdigit() and int(years_input) > 0:
+        years = int(years_input)
+        valid_years = True
+    else:
+        print("Please enter a positive whole number.")
 
 total_months = years * 12
 total_rainfall = 0.0
@@ -21,14 +22,16 @@ for year in range(1, years + 1):
 
     # The inner loop runs once for each month.
     for month in range(1, 13):
-        rainfall = -1.0
+        valid_rainfall = False
 
         # Get a valid rainfall amount.
-        while rainfall < 0:
+        while not valid_rainfall:
             try:
                 rainfall = float(input(f"Enter rainfall in inches for month {month}: "))
                 if rainfall < 0:
                     print("Please enter 0 or a positive number.")
+                else:
+                    valid_rainfall = True
             except ValueError:
                 print("Please enter a number.")
 

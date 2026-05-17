@@ -1,10 +1,12 @@
 BEGIN
 
-SET years to 0
+SET valid_years to false
 
-WHILE years is less than or equal to 0
+WHILE valid_years is false
     ASK user for number of years
-    IF years is invalid or less than or equal to 0
+    IF years is a positive whole number
+        SET valid_years to true
+    ELSE
         DISPLAY error message
     END IF
 END WHILE
@@ -16,12 +18,14 @@ FOR each year from 1 through number of years
     DISPLAY current year number
 
     FOR each month from 1 through 12
-        SET rainfall to -1
+        SET valid_rainfall to false
 
-        WHILE rainfall is less than 0
+        WHILE valid_rainfall is false
             ASK user for rainfall in inches for the current month
             IF rainfall is invalid or less than 0
                 DISPLAY error message
+            ELSE
+                SET valid_rainfall to true
             END IF
         END WHILE
 
@@ -40,11 +44,13 @@ END
 
 BEGIN
 
-SET books_purchased to -1
+SET valid_books to false
 
-WHILE books_purchased is less than 0
+WHILE valid_books is false
     ASK user for number of books purchased this month
-    IF books_purchased is invalid or less than 0
+    IF books_purchased is 0 or a positive whole number
+        SET valid_books to true
+    ELSE
         DISPLAY error message
     END IF
 END WHILE
